@@ -1,0 +1,1938 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+
+
+<head>
+    <meta charset="utf-8">
+    <meta name="keywords" content="RTSP 笔记（三）：RTSP 方法与典型交互流程, 嵌入式/C/CPP/C#/WPF/MVVM/算法">
+    <meta name="description" content="RTSP 协议基础与会话机制">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="renderer" content="webkit|ie-stand|ie-comp">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+
+
+    <title>RTSP 笔记（三）：RTSP 方法与典型交互流程 | NTGafield</title>
+    <link rel="icon" type="image/png" href="/favicon.png">
+    
+
+
+    <!-- bg-cover style     -->
+
+
+
+<link rel="stylesheet" type="text/css" href="/libs/awesome/css/all.min.css">
+<link rel="stylesheet" type="text/css" href="/libs/materialize/materialize.min.css">
+<link rel="stylesheet" type="text/css" href="/libs/aos/aos.css">
+<link rel="stylesheet" type="text/css" href="/libs/animate/animate.min.css">
+<link rel="stylesheet" type="text/css" href="/libs/lightGallery/css/lightgallery.min.css">
+<link rel="stylesheet" type="text/css" href="/css/matery.css">
+<link rel="stylesheet" type="text/css" href="/css/my.css">
+<link rel="stylesheet" type="text/css" href="/css/dark.css" media="none" onload="if(media!='all')media='all'">
+
+
+
+
+    <link rel="stylesheet" href="/libs/tocbot/tocbot.css">
+    <link rel="stylesheet" href="/css/post.css">
+
+
+
+
+    
+        <link rel="stylesheet" type="text/css" href="/css/reward.css">
+    
+
+
+
+
+    <script src="/libs/jquery/jquery-3.6.0.min.js"></script>
+
+    <!-- Prism.js 样式 -->
+     <link rel="stylesheet" href="/libs/prism/prism.css">
+
+     <link rel="stylesheet" href="/css/my.css?v=1">
+
+<meta name="generator" content="Hexo 7.3.0">
+<style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
+</head>
+
+
+<!--20250730-->
+
+<!--20250730-->
+
+<body>
+    <header class="navbar-fixed">
+    <nav id="headNav" class="bg-color nav-transparent">
+        <div id="navContainer" class="nav-wrapper container">
+            <div class="brand-logo">
+                <a href="/" class="waves-effect waves-light">
+                    
+                    <img src="/medias/logo.png" class="logo-img" alt="LOGO">
+                    
+                    <span class="logo-span">NTGafield</span>
+                </a>
+            </div>
+            
+
+<a href="#" data-target="mobile-nav" class="sidenav-trigger button-collapse"><i class="fas fa-bars"></i></a>
+<ul class="right nav-menu">
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/" class="waves-effect waves-light">
+      
+      <i class="fas fa-home" style="zoom: 0.6;"></i>
+      
+      <span>首页</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="" class="waves-effect waves-light">
+
+      
+      <i class="fas fa-file-lines" style="zoom: 0.6;"></i>
+      
+      <span>文章</span>
+      <i class="fas fa-chevron-down" aria-hidden="true" style="zoom: 0.6;"></i>
+    </a>
+    <ul class="sub-nav menus_item_child ">
+      
+      <li>
+        <a href="/hardware">
+          
+          <i class="fas fa-gears" style="margin-top: -20px; zoom: 0.6;"></i>
+          
+          <span>嵌入式硬件</span>
+        </a>
+      </li>
+      
+      <li>
+        <a href="/software">
+          
+          <i class="fas fa-microchip" style="margin-top: -20px; zoom: 0.6;"></i>
+          
+          <span>嵌入式软件</span>
+        </a>
+      </li>
+      
+    </ul>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/archives" class="waves-effect waves-light">
+      
+      <i class="fas fa-archive" style="zoom: 0.6;"></i>
+      
+      <span>归档</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/categories" class="waves-effect waves-light">
+      
+      <i class="fas fa-bookmark" style="zoom: 0.6;"></i>
+      
+      <span>分类</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/tags" class="waves-effect waves-light">
+      
+      <i class="fas fa-tags" style="zoom: 0.6;"></i>
+      
+      <span>标签</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/about" class="waves-effect waves-light">
+      
+      <i class="fas fa-user-circle" style="zoom: 0.6;"></i>
+      
+      <span>关于</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/contact" class="waves-effect waves-light">
+      
+      <i class="fas fa-comments" style="zoom: 0.6;"></i>
+      
+      <span>留言板</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/friends" class="waves-effect waves-light">
+      
+      <i class="fas fa-address-book" style="zoom: 0.6;"></i>
+      
+      <span>友情链接</span>
+    </a>
+    
+  </li>
+  
+  <li>
+    <a href="#searchModal" class="modal-trigger waves-effect waves-light">
+      <i id="searchIcon" class="fas fa-search" title="搜索" style="zoom: 0.85;"></i>
+    </a>
+  </li>
+  <li>
+    <a href="javascript:;" class="waves-effect waves-light" onclick="switchNightMode()" title="深色/浅色模式" >
+      <i id="sum-moon-icon" class="fas fa-sun" style="zoom: 0.85;"></i>
+    </a>
+  </li>
+</ul>
+
+
+<div id="mobile-nav" class="side-nav sidenav">
+
+    <div class="mobile-head bg-color">
+        
+        <img src="/medias/logo.png" class="logo-img circle responsive-img">
+        
+        <div class="logo-name">NTGafield</div>
+        <div class="logo-desc">
+            
+            我理解一切|因为我是一切|夜晚|暗影|生命|静默|平和|以及爱
+            
+        </div>
+    </div>
+
+    <ul class="menu-list mobile-menu-list">
+        
+        <li class="m-nav-item">
+	  
+		<a href="/" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-home"></i>
+			
+			首页
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="javascript:;">
+			
+				<i class="fa-fw fas fa-file-lines"></i>
+			
+			文章
+			<span class="m-icon"><i class="fas fa-chevron-right"></i></span>
+		</a>
+            <ul  style="background:  ;" >
+              
+                <li>
+
+                  <a href="/hardware " style="margin-left:75px">
+				  
+				   <i class="fa fas fa-gears" style="position: absolute;left:50px" ></i>
+			      
+		          <span>嵌入式硬件</span>
+                  </a>
+                </li>
+              
+                <li>
+
+                  <a href="/software " style="margin-left:75px">
+				  
+				   <i class="fa fas fa-microchip" style="position: absolute;left:50px" ></i>
+			      
+		          <span>嵌入式软件</span>
+                  </a>
+                </li>
+              
+            </ul>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/archives" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-archive"></i>
+			
+			归档
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/categories" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-bookmark"></i>
+			
+			分类
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/tags" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-tags"></i>
+			
+			标签
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/about" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-user-circle"></i>
+			
+			关于
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/contact" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-comments"></i>
+			
+			留言板
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/friends" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-address-book"></i>
+			
+			友情链接
+		</a>
+          
+        </li>
+        
+        
+        <li><div class="divider"></div></li>
+        <li>
+            <a href="https://github.com/NTGarfield" class="waves-effect waves-light" target="_blank">
+                <i class="fab fa-github-square fa-fw"></i>Fork Me
+            </a>
+        </li>
+        
+    </ul>
+</div>
+
+
+        </div>
+
+        
+            <style>
+    .nav-transparent .github-corner {
+        display: none !important;
+    }
+
+    .github-corner {
+        position: absolute;
+        z-index: 10;
+        top: 0;
+        right: 0;
+        border: 0;
+        transform: scale(1.1);
+    }
+
+    .github-corner svg {
+        color: #0f9d58;
+        fill: #fff;
+        height: 64px;
+        width: 64px;
+    }
+
+    .github-corner:hover .octo-arm {
+        animation: a 0.56s ease-in-out;
+    }
+
+    .github-corner .octo-arm {
+        animation: none;
+    }
+
+    @keyframes a {
+        0%,
+        to {
+            transform: rotate(0);
+        }
+        20%,
+        60% {
+            transform: rotate(-25deg);
+        }
+        40%,
+        80% {
+            transform: rotate(10deg);
+        }
+    }
+</style>
+
+<a href="https://github.com/NTGarfield" class="github-corner tooltipped hide-on-med-and-down" target="_blank"
+   data-tooltip="Fork Me" data-position="left" data-delay="50">
+    <svg viewBox="0 0 250 250" aria-hidden="true">
+        <path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path>
+        <path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2"
+              fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path>
+        <path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z"
+              fill="currentColor" class="octo-body"></path>
+    </svg>
+</a>
+        
+    </nav>
+
+</header>
+
+    
+
+
+
+<div class="bg-cover pd-header post-cover" style="background-image: url('/medias/featureimages/7.jpg')">
+    <div class="container" style="right: 0px;left: 0px;">
+        <div class="row">
+            <div class="col s12 m12 l12">
+                <div class="brand">
+                    <h1 class="description center-align post-title">RTSP 笔记（三）：RTSP 方法与典型交互流程</h1>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<main class="post-container content">
+
+    
+    <div class="row">
+    <div id="main-content" class="col s12 m12 l9">
+        <!-- 文章内容详情 -->
+<div id="artDetail">
+    <div class="card">
+        <div class="card-content article-info">
+            <div class="row tag-cate">
+                <div class="col s7">
+                    
+                    <div class="article-tag">
+                        
+                            <a href="/tags/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/">
+                                <span class="chip bg-color">计算机网络</span>
+                            </a>
+                        
+                            <a href="/tags/RTSP/">
+                                <span class="chip bg-color">RTSP</span>
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+                <div class="col s5 right-align">
+                    
+                    <div class="post-cate">
+                        <i class="fas fa-bookmark fa-fw icon-category"></i>
+                        
+                            <a href="/categories/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/" class="post-category">
+                                计算机网络
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="post-info">
+                
+
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-check fa-fw"></i>更新日期:&nbsp;&nbsp;
+                    2026-12-01
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-file-word fa-fw"></i>文章字数:&nbsp;&nbsp;
+                    4.4k
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-clock fa-fw"></i>阅读时长:&nbsp;&nbsp;
+                    17 分
+                </div>
+                
+
+                
+                    <div id="busuanzi_container_page_pv" class="info-break-policy">
+                        <i class="far fa-eye fa-fw"></i>阅读次数:&nbsp;&nbsp;
+                        <span id="busuanzi_value_page_pv"></span>
+                    </div>
+				
+            </div>
+        </div>
+        <hr class="clearfix">
+
+        <!--
+         是否加载使用自带的 prismjs.
+        <link rel="stylesheet" href="/libs/prism/prism.min.css">
+         -->
+
+        <link rel="stylesheet" href="/libs/prism/prism.min.css">
+        
+
+        <div class="card-content article-card-content">
+            <div id="articleContent">
+                <h1 id="RTSP-笔记（三）：RTSP-方法与典型交互流程"><a href="#RTSP-笔记（三）：RTSP-方法与典型交互流程" class="headerlink" title="RTSP 笔记（三）：RTSP 方法与典型交互流程"></a>RTSP 笔记（三）：RTSP 方法与典型交互流程</h1><h2 id="1-引言"><a href="#1-引言" class="headerlink" title="1. 引言"></a>1. 引言</h2><p><strong>RTSP（Real Time Streaming Protocol）</strong> 通过一组标准方法完成媒体会话的能力查询、媒体描述获取、传输参数协商、播放控制和会话释放。</p>
+<p>典型 RTSP 会话通常涉及以下方法：</p>
+<ul>
+<li>OPTIONS</li>
+<li>DESCRIBE</li>
+<li>SETUP</li>
+<li>PLAY</li>
+<li>PAUSE</li>
+<li>TEARDOWN</li>
+<li>GET_PARAMETER</li>
+<li>SET_PARAMETER</li>
+</ul>
+<p>这些方法并非彼此独立，而是按照一定的状态关系组成完整会话流程。</p>
+<p>本文重点分析：</p>
+<ul>
+<li>各 RTSP 方法的功能</li>
+<li>请求与响应中的关键字段</li>
+<li>方法之间的先后关系</li>
+<li>单轨和多轨媒体的典型交互</li>
+<li>会话状态对请求合法性的影响</li>
+<li>常见异常交互</li>
+</ul>
+<h1 id="2-RTSP-方法总体分类"><a href="#2-RTSP-方法总体分类" class="headerlink" title="2. RTSP 方法总体分类"></a>2. RTSP 方法总体分类</h1><p>RTSP 方法按照功能可以划分为以下几类。</p>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>方法</th>
+<th>主要用途</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>媒体描述</td>
+<td>DESCRIBE</td>
+<td>获取媒体会话描述</td>
+</tr>
+<tr>
+<td>能力查询</td>
+<td>OPTIONS</td>
+<td>查询服务器支持的方法</td>
+</tr>
+<tr>
+<td>传输建立</td>
+<td>SETUP</td>
+<td>协商 RTP/RTCP 传输参数</td>
+</tr>
+<tr>
+<td>播放控制</td>
+<td>PLAY、PAUSE</td>
+<td>控制媒体播放状态</td>
+</tr>
+<tr>
+<td>会话管理</td>
+<td>TEARDOWN</td>
+<td>终止并释放会话</td>
+</tr>
+<tr>
+<td>参数交互</td>
+<td>GET_PARAMETER、SET_PARAMETER</td>
+<td>获取或设置参数，也可用于保活</td>
+</tr>
+</tbody></table>
+<p>典型点播流程可以概括为下图，其中 OPTIONS 并非所有会话的必经步骤。</p>
+<img src="https://github.com/NTGarfield/MyPic/blob/img/RTSP/3/RTSP3_1.png?raw=true" style="zoom:40%;">
+
+<h1 id="3-OPTIONS：服务器能力查询"><a href="#3-OPTIONS：服务器能力查询" class="headerlink" title="3. OPTIONS：服务器能力查询"></a>3. OPTIONS：服务器能力查询</h1><p>OPTIONS 用于查询 RTSP Server 支持的协议方法。</p>
+<p>典型请求：</p>
+<pre class="line-numbers language-c" data-language="c"><code class="language-c">OPTIONS rtsp<span class="token operator">:</span><span class="token comment">//example.com/media RTSP/1.0</span>
+CSeq<span class="token operator">:</span> <span class="token number">1</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre>
+
+<p>典型响应：</p>
+<pre class="line-numbers language-c" data-language="c"><code class="language-c">RTSP<span class="token operator">/</span><span class="token number">1.0</span> <span class="token number">200</span> OK
+CSeq<span class="token operator">:</span> <span class="token number">1</span>
+Public<span class="token operator">:</span> OPTIONS<span class="token punctuation">,</span> DESCRIBE<span class="token punctuation">,</span> SETUP<span class="token punctuation">,</span> PLAY<span class="token punctuation">,</span> PAUSE<span class="token punctuation">,</span> TEARDOWN<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre>
+
+<p>关键字段为 <code>Public</code> 该字段用于列出服务器声明支持的方法。例如：</p>
+<pre class="line-numbers language-c" data-language="c"><code class="language-c">Public<span class="token operator">:</span> OPTIONS<span class="token punctuation">,</span> DESCRIBE<span class="token punctuation">,</span> SETUP<span class="token punctuation">,</span> PLAY<span class="token punctuation">,</span> TEARDOWN<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+
+<p>表示服务器未声明支持 <code>PAUSE</code>。</p>
+<p><code>OPTIONS</code> 常用于：</p>
+<ul>
+<li>客户端初始化能力探测</li>
+<li>判断服务器是否支持某类控制操作</li>
+<li>测试 RTSP 控制链路</li>
+<li>部分实现中的连接检测</li>
+</ul>
+<blockquote>
+<p>需要注意，OPTIONS 只说明服务器支持的方法集合，并不表示当前 Session 状态下一定允许执行这些方法。例如服务器支持 PLAY，但在未完成 SETUP 的情况下，PLAY 仍可能被拒绝。</p>
+</blockquote>
+<h1 id="4-DESCRIBE：获取媒体描述"><a href="#4-DESCRIBE：获取媒体描述" class="headerlink" title="4. DESCRIBE：获取媒体描述"></a>4. DESCRIBE：获取媒体描述</h1><p><code>DESCRIBE</code> 用于请求指定媒体资源的描述信息。</p>
+<p>典型请求：</p>
+<pre class="line-numbers language-c" data-language="c"><code class="language-c">DESCRIBE rtsp<span class="token operator">:</span><span class="token comment">//example.com/media RTSP/1.0</span>
+CSeq<span class="token operator">:</span> <span class="token number">2</span>
+Accept<span class="token operator">:</span> application<span class="token operator">/</span>sdp<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre>
+
+<p>服务器通常返回 SDP：</p>
+<pre class="line-numbers language-c" data-language="c"><code class="language-c">RTSP<span class="token operator">/</span><span class="token number">1.0</span> <span class="token number">200</span> OK
+CSeq<span class="token operator">:</span> <span class="token number">2</span>
+Content<span class="token operator">-</span>Type<span class="token operator">:</span> application<span class="token operator">/</span>sdp
+Content<span class="token operator">-</span>Length<span class="token operator">:</span> <span class="token number">156</span>
+
+v<span class="token operator">=</span><span class="token number">0</span>
+o<span class="token operator">=</span><span class="token operator">-</span> <span class="token number">1234</span> <span class="token number">1</span> IN IP4 <span class="token number">192.0</span><span class="token number">.2</span><span class="token number">.10</span>
+s<span class="token operator">=</span>Example Stream
+t<span class="token operator">=</span><span class="token number">0</span> <span class="token number">0</span>
+m<span class="token operator">=</span>video <span class="token number">0</span> RTP<span class="token operator">/</span>AVP <span class="token number">96</span>
+a<span class="token operator">=</span>rtpmap<span class="token operator">:</span><span class="token number">96</span> H264<span class="token operator">/</span><span class="token number">90000</span>
+a<span class="token operator">=</span>control<span class="token operator">:</span>trackID<span class="token operator">=</span><span class="token number">0</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+
+<p>DESCRIBE 阶段通常用于确定：</p>
+<ul>
+<li>媒体类型</li>
+<li>编码格式</li>
+<li>Payload Type</li>
+<li>RTP 时钟频率</li>
+<li>音视频轨道</li>
+<li>Track Control URI</li>
+<li>其他媒体参数</li>
+</ul>
+<img src="https://github.com/NTGarfield/MyPic/blob/img/RTSP/3/RTSP3_2.png?raw=true" alt="**DESCRIBE 与 SDP 的关系**" style="zoom:40%;">
+
+<p><code>DESCRIBE</code> 的重点并非开始媒体传输，而是向客户端提供后续 SETUP 所需的媒体描述信息。</p>
+<h1 id="5-SDP-中的-Control-URI"><a href="#5-SDP-中的-Control-URI" class="headerlink" title="5. SDP 中的 Control URI"></a>5. SDP 中的 Control URI</h1><p>多媒体资源通常包含多个媒体轨道。例如：</p>
+<pre class="line-numbers language-c" data-language="c"><code class="language-c">m<span class="token operator">=</span>video <span class="token number">0</span> RTP<span class="token operator">/</span>AVP <span class="token number">96</span>
+a<span class="token operator">=</span>control<span class="token operator">:</span>trackID<span class="token operator">=</span><span class="token number">0</span>
+
+m<span class="token operator">=</span>audio <span class="token number">0</span> RTP<span class="token operator">/</span>AVP <span class="token number">97</span>
+a<span class="token operator">=</span>control<span class="token operator">:</span>trackID<span class="token operator">=</span><span class="token number">1</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+
+<p>其中，trackID用于标识视频轨道和音频轨道：</p>
+<pre class="line-numbers language-c" data-language="c"><code class="language-c">trackID<span class="token operator">=</span><span class="token number">0</span>        <span class="token comment">//视频</span>
+trackID<span class="token operator">=</span><span class="token number">1</span>        <span class="token comment">//音频</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre>
+
+<p>客户端后续可能发送：</p>
+<pre class="line-numbers language-c" data-language="c"><code class="language-c">SETUP rtsp<span class="token operator">:</span><span class="token comment">//example.com/media/trackID=0 RTSP/1.0</span>
+<span class="token comment">/* 以及 */</span>
+SETUP rtsp<span class="token operator">:</span><span class="token comment">//example.com/media/trackID=1 RTSP/1.0</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre>
+
+<p>因此 <code>DESCRIBE</code> 提供媒体结构； <code>SETUP</code> 针对具体媒体轨道建立传输参数。</p>
+<h1 id="6-SETUP：建立媒体传输参数"><a href="#6-SETUP：建立媒体传输参数" class="headerlink" title="6. SETUP：建立媒体传输参数"></a>6. SETUP：建立媒体传输参数</h1><p><code>SETUP</code> 用于建立某个媒体轨道的传输配置。</p>
+<p>典型请求：</p>
+<pre class="line-numbers language-c" data-language="c"><code class="language-c">SETUP rtsp<span class="token operator">:</span><span class="token comment">//example.com/media/trackID=0 RTSP/1.0</span>
+CSeq<span class="token operator">:</span> <span class="token number">3</span>
+Transport<span class="token operator">:</span> RTP<span class="token operator">/</span>AVP<span class="token punctuation">;</span>unicast<span class="token punctuation">;</span>client_port<span class="token operator">=</span><span class="token number">5000</span><span class="token operator">-</span><span class="token number">5001</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre>
+
+<p>服务器响应：</p>
+<pre class="line-numbers language-c" data-language="c"><code class="language-c">RTSP<span class="token operator">/</span><span class="token number">1.0</span> <span class="token number">200</span> OK
+CSeq<span class="token operator">:</span> <span class="token number">3</span>
+Session<span class="token operator">:</span> <span class="token number">12345678</span>
+Transport<span class="token operator">:</span> RTP<span class="token operator">/</span>AVP<span class="token punctuation">;</span>unicast<span class="token punctuation">;</span>
+           client_port<span class="token operator">=</span><span class="token number">5000</span><span class="token operator">-</span><span class="token number">5001</span><span class="token punctuation">;</span>
+           server_port<span class="token operator">=</span><span class="token number">6000</span><span class="token operator">-</span><span class="token number">6001</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+
+<p><code>SETUP</code> 主要完成两个任务：</p>
+<ol>
+<li>建立媒体传输参数</li>
+<li>创建或关联 RTSP Session</li>
+</ol>
+<h1 id="7-SETUP-与-Session-建立"><a href="#7-SETUP-与-Session-建立" class="headerlink" title="7. SETUP 与 Session 建立"></a>7. SETUP 与 Session 建立</h1><p>第一次成功的 <code>SETUP</code> 通常由服务器生成 Session ID：</p>
+<pre class="line-numbers language-c" data-language="c"><code class="language-c">Session<span class="token operator">:</span> <span class="token number">12345678</span><span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+
+<p>后续请求需要携带该 Session，例如：</p>
+<pre class="line-numbers language-c" data-language="c"><code class="language-c">SETUP rtsp<span class="token operator">:</span><span class="token comment">//example.com/media/trackID=1 RTSP/1.0</span>
+CSeq<span class="token operator">:</span> <span class="token number">4</span>
+Session<span class="token operator">:</span> <span class="token number">12345678</span>
+Transport<span class="token operator">:</span> RTP<span class="token operator">/</span>AVP<span class="token punctuation">;</span>unicast<span class="token punctuation">;</span>client_port<span class="token operator">=</span><span class="token number">5002</span><span class="token operator">-</span><span class="token number">5003</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span></span></code></pre>
+
+<p>第二个 <code>SETUP</code> 使用同一个 <code>Session</code>，可以将音频轨道加入已经存在的媒体会话。因此，一个典型多轨会话可能表现为</p>
+<img src="https://github.com/NTGarfield/MyPic/blob/img/RTSP/3/RTSP3_3.png?raw=true" style="zoom:40%;">
+
+<h1 id="8-SETUP-与-PLAY-的区别"><a href="#8-SETUP-与-PLAY-的区别" class="headerlink" title="8. SETUP 与 PLAY 的区别"></a>8. SETUP 与 PLAY 的区别</h1><p>SETUP 和 PLAY 是 RTSP 中最容易混淆的两个方法。</p>
+<p><code>SETUP</code> 负责：</p>
+<ul>
+<li>选择媒体轨道</li>
+<li>协商 Transport</li>
+<li>分配 RTP/RTCP 端口</li>
+<li>建立 Session</li>
+</ul>
+<p><code>PLAY</code> 负责：</p>
+<ul>
+<li>启动媒体发送</li>
+<li>恢复已暂停的媒体发送</li>
+</ul>
+<img src="https://github.com/NTGarfield/MyPic/blob/img/RTSP/3/RTSP3_4.png?raw=true" alt="**SETUP 与 PLAY 的职责划分**" style="zoom:40%;">
+
+<p>可以将二者概括为：</p>
+<pre class="line-numbers language-c" data-language="c"><code class="language-c">SETUP → 建立传输条件
+PLAY  → 启动媒体传输<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre>
+
+<h1 id="9-PLAY：启动媒体播放"><a href="#9-PLAY：启动媒体播放" class="headerlink" title="9. PLAY：启动媒体播放"></a>9. PLAY：启动媒体播放</h1><p>完成 <code>SETUP</code> 后，客户端可以发送 <code>PLAY</code>。</p>
+<p>典型请求：</p>
+<pre class="line-numbers language-c" data-language="c"><code class="language-c">PLAY rtsp<span class="token operator">:</span><span class="token comment">//example.com/media RTSP/1.0</span>
+CSeq<span class="token operator">:</span> <span class="token number">5</span>
+Session<span class="token operator">:</span> <span class="token number">12345678</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre>
+
+<p>服务器响应：</p>
+<pre class="line-numbers language-c" data-language="c"><code class="language-c">RTSP<span class="token operator">/</span><span class="token number">1.0</span> <span class="token number">200</span> OK
+CSeq<span class="token operator">:</span> <span class="token number">5</span>
+Session<span class="token operator">:</span> <span class="token number">12345678</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre>
+
+<p>响应成功后，服务器开始按照 <code>SETUP</code> 阶段协商的参数发送 RTP 数据。例如：</p>
+<pre class="line-numbers language-c" data-language="c"><code class="language-c">Server RTP Port <span class="token number">6000</span>
+        │ RTP
+        ▼
+Client RTP Port <span class="token number">5000</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span></span></code></pre>
+
+<p>如果媒体包含多个轨道，则服务器可以同时开始发送多个 RTP Stream。</p>
+<h1 id="10-Range：播放区间控制"><a href="#10-Range：播放区间控制" class="headerlink" title="10. Range：播放区间控制"></a>10. Range：播放区间控制</h1><p>PLAY 请求可以携带 <code>Range</code> 字段。例如下面表示从媒体起始位置开始播放。</p>
+<pre class="line-numbers language-c" data-language="c"><code class="language-c">Range<span class="token operator">:</span> npt<span class="token operator">=</span><span class="token number">0</span><span class="token operator">-</span>         <span class="token comment">//表示从媒体起始位置开始播放</span>
+Range<span class="token operator">:</span> npt<span class="token operator">=</span><span class="token number">30</span><span class="token operator">-</span>       <span class="token comment">//表示从 30 秒位置开始播放</span>
+Range<span class="token operator">:</span> npt<span class="token operator">=</span><span class="token number">30</span><span class="token operator">-</span><span class="token number">60</span>       <span class="token comment">//表示播放 30 秒至 60 秒之间的媒体内容</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre>
+
+<p>其中 <code>npt</code> 表示 Normal Play Time。对于实时流，Range 的含义和支持情况通常不同于文件点播流，具体行为取决于服务器实现和媒体类型。</p>
+<h1 id="11-RTP-Info"><a href="#11-RTP-Info" class="headerlink" title="11. RTP-Info"></a>11. RTP-Info</h1><p>PLAY 响应中可能包含 <code>RTP-Info</code> ，例如：</p>
+<pre class="line-numbers language-c" data-language="c"><code class="language-c">RTP<span class="token operator">-</span>Info<span class="token operator">:</span> url<span class="token operator">=</span>rtsp<span class="token operator">:</span><span class="token comment">//example.com/media/trackID=0;</span>
+          seq<span class="token operator">=</span><span class="token number">10000</span><span class="token punctuation">;</span>
+          rtptime<span class="token operator">=</span><span class="token number">3456000</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre>
+
+<p>其中 <code>seq</code> 表示媒体开始发送时相关的 RTP Sequence Number；<code>rtptime</code> 表示相应 RTP Timestamp。</p>
+<p>这些信息可以帮助客户端将 RTSP 播放控制状态与 RTP 数据流进行关联。</p>
+<h1 id="12-PAUSE：暂停媒体传输"><a href="#12-PAUSE：暂停媒体传输" class="headerlink" title="12. PAUSE：暂停媒体传输"></a>12. PAUSE：暂停媒体传输</h1><p><code>PAUSE</code> 用于暂停已经处于播放状态的媒体会话。</p>
+<p>请求：</p>
+<pre class="line-numbers language-c" data-language="c"><code class="language-c">PAUSE rtsp<span class="token operator">:</span><span class="token comment">//example.com/media RTSP/1.0</span>
+CSeq<span class="token operator">:</span> <span class="token number">6</span>
+Session<span class="token operator">:</span> <span class="token number">12345678</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre>
+
+<p>响应：</p>
+<pre class="line-numbers language-c" data-language="c"><code class="language-c">RTSP<span class="token operator">/</span><span class="token number">1.0</span> <span class="token number">200</span> OK
+CSeq<span class="token operator">:</span> <span class="token number">6</span>
+Session<span class="token operator">:</span> <span class="token number">12345678</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre>
+
+<p>PAUSE 成功后：</p>
+<ul>
+<li>Session 通常继续存在</li>
+<li>Transport 参数通常保持有效</li>
+<li>媒体发送暂停</li>
+<li>客户端可以再次发送 PLAY 恢复播放</li>
+</ul>
+<p>状态变化可以表示为：</p>
+<img src="https://github.com/NTGarfield/MyPic/blob/img/RTSP/3/RTSP3_5.png?raw=true" style="zoom:25%;">
+
+<p>因此 <code>PAUSE</code> 与 <code>TEARDOWN</code> 的主要区别在于：</p>
+<pre class="line-numbers language-c" data-language="c"><code class="language-c">PAUSE → 保留 Session
+TEARDOWN → 释放 Session<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre>
+
+<h1 id="13-TEARDOWN：终止媒体会话"><a href="#13-TEARDOWN：终止媒体会话" class="headerlink" title="13. TEARDOWN：终止媒体会话"></a>13. TEARDOWN：终止媒体会话</h1><p><code>TEARDOWN</code> 用于结束 RTSP Session。</p>
+<p>典型请求：</p>
+<pre class="line-numbers language-c" data-language="c"><code class="language-c">TEARDOWN rtsp<span class="token operator">:</span><span class="token comment">//example.com/media RTSP/1.0</span>
+CSeq<span class="token operator">:</span> <span class="token number">7</span>
+Session<span class="token operator">:</span> <span class="token number">12345678</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre>
+
+<p>响应：</p>
+<pre class="line-numbers language-c" data-language="c"><code class="language-c">RTSP<span class="token operator">/</span><span class="token number">1.0</span> <span class="token number">200</span> OK
+CSeq<span class="token operator">:</span> <span class="token number">7</span>
+Session<span class="token operator">:</span> <span class="token number">12345678</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre>
+
+<p><code>TEARDOWN</code> 后服务器通常执行：</p>
+<ul>
+<li>停止媒体发送</li>
+<li>释放 RTP/RTCP 端口</li>
+<li>清除 Session 状态</li>
+<li>释放缓冲区等相关资源</li>
+</ul>
+<p><code>TEARDOWN</code> 之后继续使用原 Session ID 发送 <code>PLAY</code>，通常会得到：</p>
+<pre class="line-numbers language-c" data-language="c"><code class="language-c"><span class="token number">454</span> Session Not Found<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+
+<h1 id="14-GET-PARAMETER"><a href="#14-GET-PARAMETER" class="headerlink" title="14. GET_PARAMETER"></a>14. GET_PARAMETER</h1><p><code>GET_PARAMETER</code> 用于查询服务器或 Session 参数。不同 RTSP Server 对其具体用途可能存在差异。</p>
+<p>常见用途包括：</p>
+<ul>
+<li>查询参数</li>
+<li>获取状态</li>
+<li>会话保活</li>
+</ul>
+<p>典型请求：</p>
+<pre class="line-numbers language-c" data-language="c"><code class="language-c">GET_PARAMETER rtsp<span class="token operator">:</span><span class="token comment">//example.com/media RTSP/1.0</span>
+CSeq<span class="token operator">:</span> <span class="token number">8</span>
+Session<span class="token operator">:</span> <span class="token number">12345678</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre>
+
+<p>如果仅用于 Keepalive，请求体可以为空。</p>
+<p>服务器返回：</p>
+<pre class="line-numbers language-c" data-language="c"><code class="language-c">RTSP<span class="token operator">/</span><span class="token number">1.0</span> <span class="token number">200</span> OK
+CSeq<span class="token operator">:</span> <span class="token number">8</span>
+Session<span class="token operator">:</span> <span class="token number">12345678</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre>
+
+<h1 id="15-Session-Keepalive"><a href="#15-Session-Keepalive" class="headerlink" title="15. Session Keepalive"></a>15. Session Keepalive</h1><p>RTSP Server 通常会为 Session 设置超时时间。例如：</p>
+<pre class="line-numbers language-c" data-language="c"><code class="language-c">Session<span class="token operator">:</span> <span class="token number">12345678</span><span class="token punctuation">;</span>timeout<span class="token operator">=</span><span class="token number">60</span><span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+
+<p>表示服务器可能在大约 60 秒没有收到有效会话活动后释放该 Session。因此客户端可以周期性发送 <code>GET_PARAMETER</code> 用于维持会话。</p>
+<img src="https://github.com/NTGarfield/MyPic/blob/img/RTSP/3/RTSP3_6.png?raw=true" alt="**Session Keepalive**" style="zoom:40%;">
+
+<p>如果客户端超过服务器允许的 Session Timeout 长时间无活动，会话可能被自动释放。</p>
+<h1 id="16-SET-PARAMETER"><a href="#16-SET-PARAMETER" class="headerlink" title="16. SET_PARAMETER"></a>16. SET_PARAMETER</h1><p><code>SET_PARAMETER</code> 用于设置服务器或媒体会话中的参数。</p>
+<p>典型形式：</p>
+<pre class="line-numbers language-c" data-language="c"><code class="language-c">SET_PARAMETER rtsp<span class="token operator">:</span><span class="token comment">//example.com/media RTSP/1.0</span>
+CSeq<span class="token operator">:</span> <span class="token number">9</span>
+Session<span class="token operator">:</span> <span class="token number">12345678</span>
+Content<span class="token operator">-</span>Type<span class="token operator">:</span> text<span class="token operator">/</span>parameters
+Content<span class="token operator">-</span>Length<span class="token operator">:</span> <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+
+parameter<span class="token operator">=</span>value<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+
+<p>该方法的实际语义通常由具体服务器实现决定。与 <code>OPTIONS</code> 、<code>DESCRIBE</code> 、<code>SETUP</code> 、<code>PLAY</code> 等核心方法相比，<code>SET_PARAMETER</code> 的标准化通用程度相对较低。</p>
+<p>在实际系统中可能用于：</p>
+<ul>
+<li>修改扩展参数</li>
+<li>控制厂商自定义功能</li>
+<li>调整流相关配置</li>
+</ul>
+<p>因此在分析第三方 RTSP 系统时，应结合服务器文档判断 <code>SET_PARAMETER</code> 的具体含义。</p>
+<h1 id="17-RTSP-方法与状态关系"><a href="#17-RTSP-方法与状态关系" class="headerlink" title="17. RTSP 方法与状态关系"></a>17. RTSP 方法与状态关系</h1><p>RTSP Session 具有状态性。TEARDOWN 可以结束 READY 或 PLAYING 状态下的 Session。</p>
+<img src="https://github.com/NTGarfield/MyPic/blob/img/RTSP/3/RTSP3_7.png?raw=true" alt="**RTSP 方法与状态转换**" style="zoom:40%;">
+
+<p>状态约束意味着相同方法在不同阶段的处理结果可能不同。例如：</p>
+<pre class="line-numbers language-c" data-language="c"><code class="language-c">INIT <span class="token operator">+</span> PLAY<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+
+<p>通常缺少已建立的传输参数，因此可能被服务器拒绝。而：</p>
+<pre class="line-numbers language-c" data-language="c"><code class="language-c">READY <span class="token operator">+</span> PLAY<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+
+<p>则属于正常状态转换。</p>
+<h1 id="18-单视频轨典型交互流程"><a href="#18-单视频轨典型交互流程" class="headerlink" title="18. 单视频轨典型交互流程"></a>18. 单视频轨典型交互流程</h1><p>一个只包含视频轨道的典型 RTSP 会话如下</p>
+<img src="https://github.com/NTGarfield/MyPic/blob/img/RTSP/3/RTSP3_8.png?raw=true" alt="**单轨 RTSP 完整时序**" style="zoom:25%;">
+
+<h1 id="19-多轨媒体交互流程"><a href="#19-多轨媒体交互流程" class="headerlink" title="19. 多轨媒体交互流程"></a>19. 多轨媒体交互流程</h1><p>当媒体资源同时包含视频和音频时，客户端通常需要分别 SETUP。假设 SDP 返回：</p>
+<pre class="line-numbers language-C" data-language="C"><code class="language-C">m=video 0 RTP/AVP 96
+a=control:trackID=0
+
+m=audio 0 RTP/AVP 97
+a=control:trackID=1<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+
+<p>则客户端可能执行：</p>
+<pre class="line-numbers language-C" data-language="C"><code class="language-C">SETUP trackID=0<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+
+<p>建立视频 RTP 通道；然后建立音频 RTP 通道：</p>
+<pre class="line-numbers language-C" data-language="C"><code class="language-C">SETUP trackID=1<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+
+<p>第二次 SETUP 通常携带第一次 SETUP 返回的 Session：</p>
+<pre class="line-numbers language-none"><code class="language-none">Session: 12345678<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+
+<p>最终结构为：</p>
+<pre class="line-numbers language-C" data-language="C"><code class="language-C">RTSP Session 12345678
+├── Video RTP Stream
+└── Audio RTP Stream<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre>
+
+<p>随后一个 Aggregate PLAY 可以启动整个媒体会话。</p>
+<h1 id="20-多轨会话示例"><a href="#20-多轨会话示例" class="headerlink" title="20. 多轨会话示例"></a>20. 多轨会话示例</h1><p>视频轨 SETUP：</p>
+<pre class="line-numbers language-C" data-language="C"><code class="language-C">SETUP rtsp://example.com/movie/trackID=0 RTSP/1.0
+CSeq: 3
+Transport: RTP/AVP;unicast;client_port=5000-5001<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre>
+
+<p>响应：</p>
+<pre class="line-numbers language-C" data-language="C"><code class="language-C">RTSP/1.0 200 OK
+CSeq: 3
+Session: 12345678
+Transport: RTP/AVP;unicast;
+           client_port=5000-5001;
+           server_port=6000-6001<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+
+<p>音频轨 SETUP：</p>
+<pre class="line-numbers language-c" data-language="c"><code class="language-c">SETUP rtsp<span class="token operator">:</span><span class="token comment">//example.com/movie/trackID=1 RTSP/1.0</span>
+CSeq<span class="token operator">:</span> <span class="token number">4</span>
+Session<span class="token operator">:</span> <span class="token number">12345678</span>
+Transport<span class="token operator">:</span> RTP<span class="token operator">/</span>AVP<span class="token punctuation">;</span>unicast<span class="token punctuation">;</span>client_port<span class="token operator">=</span><span class="token number">5002</span><span class="token operator">-</span><span class="token number">5003</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span></span></code></pre>
+
+<p>响应：</p>
+<pre class="line-numbers language-c" data-language="c"><code class="language-c">RTSP<span class="token operator">/</span><span class="token number">1.0</span> <span class="token number">200</span> OK
+CSeq<span class="token operator">:</span> <span class="token number">4</span>
+Session<span class="token operator">:</span> <span class="token number">12345678</span>
+Transport<span class="token operator">:</span> RTP<span class="token operator">/</span>AVP<span class="token punctuation">;</span>unicast<span class="token punctuation">;</span>
+           client_port<span class="token operator">=</span><span class="token number">5002</span><span class="token operator">-</span><span class="token number">5003</span><span class="token punctuation">;</span>
+           server_port<span class="token operator">=</span><span class="token number">6002</span><span class="token operator">-</span><span class="token number">6003</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+
+<p>随后：</p>
+<pre class="line-numbers language-c" data-language="c"><code class="language-c">PLAY rtsp<span class="token operator">:</span><span class="token comment">//example.com/movie RTSP/1.0</span>
+CSeq<span class="token operator">:</span> <span class="token number">5</span>
+Session<span class="token operator">:</span> <span class="token number">12345678</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre>
+
+<p>服务器即可启动以下两个媒体流：</p>
+<pre class="line-numbers language-c" data-language="c"><code class="language-c">Video RTP
+Audio RTP<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre>
+
+<h1 id="21-Aggregate-Control"><a href="#21-Aggregate-Control" class="headerlink" title="21. Aggregate Control"></a>21. Aggregate Control</h1><p>多轨媒体场景中，需要区分 <strong>Media Control URI</strong> 与 <strong>Aggregate Control URI</strong> 。</p>
+<p>Media Control URI 通常对应单个轨道，例如：</p>
+<pre class="line-numbers language-c" data-language="c"><code class="language-c">rtsp<span class="token operator">:</span><span class="token comment">//example.com/movie/trackID=0</span><span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+
+<p>Aggregate Control URI 对应整个媒体资源，例如：</p>
+<pre class="line-numbers language-c" data-language="c"><code class="language-c">rtsp<span class="token operator">:</span><span class="token comment">//example.com/movie</span><span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+
+<p>典型操作方式为：</p>
+<pre class="line-numbers language-c" data-language="c"><code class="language-c">SETUP → 对各个 Track 单独执行
+PLAY → 对 Aggregate URI 执行<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre>
+
+<p>实际行为需要根据 SDP 中的 <code>a=control</code> 信息判断。</p>
+<h1 id="22-方法调用顺序"><a href="#22-方法调用顺序" class="headerlink" title="22. 方法调用顺序"></a>22. 方法调用顺序</h1><p>RTSP 并没有要求所有服务器必须采用完全固定的调用序列，但典型客户端通常遵循：</p>
+<pre class="line-numbers language-c" data-language="c"><code class="language-c">OPTIONS
+   ↓
+DESCRIBE
+   ↓
+SETUP
+   ↓
+PLAY<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+
+<p>其中真正具有关键依赖关系的是：</p>
+<img src="https://github.com/NTGarfield/MyPic/blob/img/RTSP/3/RTSP3_9.png?raw=true" style="zoom:40%;">
+
+<p>OPTIONS 可以省略。部分已知媒体信息的客户端也可能不执行标准 DESCRIBE 流程，但典型 RTSP 播放器通常会先获取 SDP。</p>
+<h1 id="23-请求失败后的处理"><a href="#23-请求失败后的处理" class="headerlink" title="23. 请求失败后的处理"></a>23. 请求失败后的处理</h1><p>RTSP 请求并不一定成功。客户端需要根据 Status Code 判断是否继续会话。例如：</p>
+<pre class="line-numbers language-c" data-language="c"><code class="language-c">SETUP <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+Transport<span class="token operator">:</span> RTP<span class="token operator">/</span>AVP<span class="token punctuation">;</span>unicast<span class="token punctuation">;</span>client_port<span class="token operator">=</span><span class="token number">5000</span><span class="token operator">-</span><span class="token number">5001</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre>
+
+<p>服务器返回：</p>
+<pre class="line-numbers language-c" data-language="c"><code class="language-c">RTSP<span class="token operator">/</span><span class="token number">1.0</span> <span class="token number">461</span> Unsupported Transport<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+
+<p>表示当前传输方式不被支持。客户端可能改用其他 Transport 再次尝试。例如：</p>
+<pre class="line-numbers language-c" data-language="c"><code class="language-c">RTP<span class="token operator">/</span>AVP<span class="token operator">/</span>TCP<span class="token punctuation">;</span>unicast<span class="token punctuation">;</span>interleaved<span class="token operator">=</span><span class="token number">0</span><span class="token operator">-</span><span class="token number">1</span><span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+
+<p>此类机制将在后续传输模式章节详细说明。</p>
+<h1 id="24-401-Unauthorized"><a href="#24-401-Unauthorized" class="headerlink" title="24. 401 Unauthorized"></a>24. 401 Unauthorized</h1><p>受保护的 RTSP 资源可能要求身份认证。</p>
+<p>客户端首次发送：</p>
+<pre class="line-numbers language-c" data-language="c"><code class="language-c">DESCRIBE rtsp<span class="token operator">:</span><span class="token comment">//example.com/private RTSP/1.0</span>
+CSeq<span class="token operator">:</span> <span class="token number">1</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre>
+
+<p>服务器可能返回：</p>
+<pre class="line-numbers language-c" data-language="c"><code class="language-c">RTSP<span class="token operator">/</span><span class="token number">1.0</span> <span class="token number">401</span> Unauthorized<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+
+<p>并附带认证相关字段。客户端完成认证信息计算后重新发送请求。因此 <code>401</code> 通常并不直接表示媒体资源不存在，而表示<strong>需要先完成身份验证</strong>。</p>
+<p>RTSP 常见认证方式与 HTTP Authentication 机制具有一定相似性，例如 Basic 或 Digest Authentication。</p>
+<h1 id="25-404-Not-Found"><a href="#25-404-Not-Found" class="headerlink" title="25. 404 Not Found"></a>25. 404 Not Found</h1><p>服务器返回：</p>
+<pre class="line-numbers language-c" data-language="c"><code class="language-c"><span class="token number">404</span> Not Found<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+
+<p>通常表示请求的 RTSP URI 无法对应到有效媒体资源。</p>
+<p>常见原因包括：</p>
+<ul>
+<li>URI Path 错误</li>
+<li>Stream Name 错误</li>
+<li>媒体资源尚未发布</li>
+<li>资源已经停止</li>
+<li>配置中的路径发生变化</li>
+</ul>
+<h1 id="26-454-Session-Not-Found"><a href="#26-454-Session-Not-Found" class="headerlink" title="26. 454 Session Not Found"></a>26. 454 Session Not Found</h1><p>请求：</p>
+<pre class="line-numbers language-c" data-language="c"><code class="language-c">PLAY rtsp<span class="token operator">:</span><span class="token comment">//example.com/media RTSP/1.0</span>
+CSeq<span class="token operator">:</span> <span class="token number">8</span>
+Session<span class="token operator">:</span> <span class="token number">12345678</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre>
+
+<p>服务器返回：</p>
+<pre class="line-numbers language-c" data-language="c"><code class="language-c">RTSP<span class="token operator">/</span><span class="token number">1.0</span> <span class="token number">454</span> Session Not Found<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+
+<p>说明服务器无法识别该 Session。</p>
+<p>常见原因包括：</p>
+<ul>
+<li>Session ID 错误</li>
+<li>Session Timeout</li>
+<li>已执行 TEARDOWN</li>
+<li>Server 重启</li>
+<li>客户端错误复用旧 Session</li>
+</ul>
+<h1 id="27-455-Method-Not-Valid-in-This-State"><a href="#27-455-Method-Not-Valid-in-This-State" class="headerlink" title="27. 455 Method Not Valid in This State"></a>27. 455 Method Not Valid in This State</h1><p>服务器可能支持某个 Method，但当前 Session 状态不允许执行。例如 <code>PLAY</code> 在不合适状态下发送时，可能得到与当前状态不匹配的错误响应。</p>
+<p>这一点说明<strong>服务器支持某方法</strong>与<strong>当前状态允许执行该方法</strong>属于两个不同概念。</p>
+<p>因此分析 RTSP 报文时，需要同时关注：</p>
+<ul>
+<li>Method</li>
+<li>Session</li>
+<li>当前会话状态</li>
+</ul>
+<h1 id="28-461-Unsupported-Transport"><a href="#28-461-Unsupported-Transport" class="headerlink" title="28. 461 Unsupported Transport"></a>28. 461 Unsupported Transport</h1><p>SETUP 请求可能包含：</p>
+<pre class="line-numbers language-c" data-language="c"><code class="language-c">Transport<span class="token operator">:</span> RTP<span class="token operator">/</span>AVP<span class="token punctuation">;</span>unicast<span class="token punctuation">;</span>client_port<span class="token operator">=</span><span class="token number">5000</span><span class="token operator">-</span><span class="token number">5001</span><span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+
+<p>如果服务器不支持该传输方式，可以返回：</p>
+<pre class="line-numbers language-c" data-language="c"><code class="language-c"><span class="token number">461</span> Unsupported Transport<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+
+<p>例如某服务器可能仅支持 <code>RTP over TCP</code> 客户端却要求 <code>RTP over UDP</code> 。此时 Transport 协商失败。该状态码在实际 RTSP 调试过程中非常重要。</p>
+<h1 id="29-RTSP-请求与-RTP-数据的时间关系"><a href="#29-RTSP-请求与-RTP-数据的时间关系" class="headerlink" title="29. RTSP 请求与 RTP 数据的时间关系"></a>29. RTSP 请求与 RTP 数据的时间关系</h1><p>RTSP 控制消息和 RTP 数据并非严格一一对应。</p>
+<p>例如客户端执行 <code>PLAY</code> ，服务器返回 <code>200 OK</code> 后，RTP 数据开始持续发送：</p>
+<pre class="line-numbers language-c" data-language="c"><code class="language-c">PLAY
+ ↓
+<span class="token number">200</span> OK
+ ↓
+RTP Packet
+RTP Packet
+RTP Packet
+RTP Packet
+<span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+
+<p>此后客户端不需要为每个 RTP Packet 发送 RTSP 请求。RTSP 只在需要改变会话状态时参与控制。</p>
+<p>因此 </p>
+<p><code>RTSP</code> 属于低频控制流量；</p>
+<p><code>RTP</code> 属于持续高频媒体流量。</p>
+<h1 id="30-RTSP-控制面与媒体数据面"><a href="#30-RTSP-控制面与媒体数据面" class="headerlink" title="30. RTSP 控制面与媒体数据面"></a>30. RTSP 控制面与媒体数据面</h1><p>可以将一个完整会话划分为两个逻辑部分。</p>
+<p>控制面：</p>
+<pre class="line-numbers language-c" data-language="c"><code class="language-c">OPTIONS
+DESCRIBE
+SETUP
+PLAY
+PAUSE
+TEARDOWN<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+
+<p>媒体数据面：</p>
+<pre class="line-numbers language-c" data-language="c"><code class="language-c">RTP Packet
+RTP Packet
+RTP Packet
+<span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span></span></code></pre>
+
+<p>二者具有独立职责。</p>
+<p>RTSP 控制面出现短暂空闲，并不表示媒体传输停止。例如进入 PLAYING 状态后，RTSP 控制链路可能长时间没有新的控制请求，但 RTP 数据仍持续传输。</p>
+<h1 id="31-方法之间的依赖关系"><a href="#31-方法之间的依赖关系" class="headerlink" title="31. 方法之间的依赖关系"></a>31. 方法之间的依赖关系</h1><p>RTSP 方法之间可以建立以下逻辑关系。适合用于分析抓包中的异常方法顺序</p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>是否依赖 Session</th>
+<th>主要依赖</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>OPTIONS</td>
+<td>否</td>
+<td>RTSP Server 可达</td>
+</tr>
+<tr>
+<td>DESCRIBE</td>
+<td>否</td>
+<td>Media URI 有效</td>
+</tr>
+<tr>
+<td>SETUP</td>
+<td>首次通常否</td>
+<td>Track URI、Transport</td>
+</tr>
+<tr>
+<td>后续 SETUP</td>
+<td>是</td>
+<td>已建立 Session</td>
+</tr>
+<tr>
+<td>PLAY</td>
+<td>是</td>
+<td>SETUP 已成功</td>
+</tr>
+<tr>
+<td>PAUSE</td>
+<td>是</td>
+<td>通常处于 PLAYING</td>
+</tr>
+<tr>
+<td>TEARDOWN</td>
+<td>是</td>
+<td>有效 Session</td>
+</tr>
+<tr>
+<td>GET_PARAMETER</td>
+<td>视实现而定</td>
+<td>Session 或 Server</td>
+</tr>
+<tr>
+<td>SET_PARAMETER</td>
+<td>视实现而定</td>
+<td>Server 扩展能力</td>
+</tr>
+</tbody></table>
+<h1 id="32-典型-RTSP-Client-状态机"><a href="#32-典型-RTSP-Client-状态机" class="headerlink" title="32. 典型 RTSP Client 状态机"></a>32. 典型 RTSP Client 状态机</h1><p>实际客户端实现可以抽象为：</p>
+<img src="https://github.com/NTGarfield/MyPic/blob/img/RTSP/3/RTSP3_10.png?raw=true" style="zoom:40%;">
+
+<p>客户端通常还需要维护：</p>
+<ul>
+<li>CSeq</li>
+<li>Session ID</li>
+<li>Track URI</li>
+<li>Transport 参数</li>
+<li>RTP 端口</li>
+<li>Session Timeout</li>
+<li>当前播放状态</li>
+</ul>
+<p>这些信息共同构成 RTSP Client 的会话上下文。</p>
+<h1 id="33-典型-RTSP-Server-状态管理"><a href="#33-典型-RTSP-Server-状态管理" class="headerlink" title="33. 典型 RTSP Server 状态管理"></a>33. 典型 RTSP Server 状态管理</h1><p>Server 收到请求后，需要根据：</p>
+<pre class="line-numbers language-c" data-language="c"><code class="language-c">RTSP Method <span class="token operator">+</span> Session ID <span class="token operator">+</span> Current State<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+
+<p>决定处理方式。</p>
+<p>例如收到 <code>PLAY</code> 服务器可能执行：</p>
+<pre class="line-numbers language-c" data-language="c"><code class="language-c">检查 Session
+      ↓
+检查当前状态
+      ↓
+检查媒体资源
+      ↓
+启动 RTP Sender
+      ↓
+返回 <span class="token number">200</span> OK<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+
+<p>如果其中任一步失败，则返回相应错误状态码。因此 RTSP Server 的实现并不是简单的文本命令解析器，而是一个带会话状态管理的协议服务器。</p>
+<h1 id="34-一个完整的请求链路示例"><a href="#34-一个完整的请求链路示例" class="headerlink" title="34. 一个完整的请求链路示例"></a>34. 一个完整的请求链路示例</h1><p>客户端首次连接 <code>OPTIONS</code> 确认服务器能力。</p>
+<p>随后 <code>DESCRIBE</code> 获取 SDP。</p>
+<p>从 SDP 中解析：</p>
+<pre class="line-numbers language-c" data-language="c"><code class="language-c">Video Track URI
+Audio Track URI
+Codec
+Payload Type<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span></span></code></pre>
+
+<p>随后分别执行：</p>
+<pre class="line-numbers language-c" data-language="c"><code class="language-c">SETUP Video
+SETUP Audio<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre>
+
+<p>建立传输通道。获得：</p>
+<pre class="line-numbers language-c" data-language="c"><code class="language-c">Session ID
+Transport Parameters<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre>
+
+<p>然后 <code>PLAY</code> 进入媒体传输阶段。</p>
+<p>播放过程中 <code>GET_PARAMETER</code> 可以用于保持 Session。</p>
+<p>需要暂停时 <code>PAUSE</code> ，恢复时再次 <code>PLAY</code> ，最终 <code>TEARDOWN</code> 释放 Session。</p>
+<p>完整逻辑链可以概括为：</p>
+<img src="https://github.com/NTGarfield/MyPic/blob/img/RTSP/3/RTSP3_11.png?raw=true" style="zoom:40%;">
+
+<h1 id="35-报文分析时的推荐顺序"><a href="#35-报文分析时的推荐顺序" class="headerlink" title="35. 报文分析时的推荐顺序"></a>35. 报文分析时的推荐顺序</h1><p>在阅读一段 RTSP 抓包时，可以按照以下顺序分析。</p>
+<p>首先检查 <code>Method</code> ，判断当前操作目的。</p>
+<p>其次检查 <code>CSeq</code> ，建立 Request 与 Response 的对应关系。</p>
+<p>然后检查 <code>Session</code> ，判断请求属于哪个媒体会话。</p>
+<p>对于 SETUP，需要重点检查 <code>Transport</code> 。</p>
+<p>对于 DESCRIBE，需要检查 <code>SDP</code> 。</p>
+<p>对于 PLAY，需要检查 <code>Range</code> 、<code>RTP-Info</code> 。</p>
+<p>最终结合 <code>Status Code</code> ，判断请求执行结果。</p>
+<p>该分析方式能够快速还原整个 RTSP 会话。</p>
+<h1 id="36-常见理解误区"><a href="#36-常见理解误区" class="headerlink" title="36. 常见理解误区"></a>36. 常见理解误区</h1><h2 id="36-1-OPTIONS-是所有-RTSP-会话的强制第一步"><a href="#36-1-OPTIONS-是所有-RTSP-会话的强制第一步" class="headerlink" title="36.1 OPTIONS 是所有 RTSP 会话的强制第一步"></a>36.1 OPTIONS 是所有 RTSP 会话的强制第一步</h2><p>不成立。</p>
+<p>OPTIONS 通常用于能力探测，但并非必需的会话建立步骤。</p>
+<h2 id="36-2-DESCRIBE-会建立-RTP-通道"><a href="#36-2-DESCRIBE-会建立-RTP-通道" class="headerlink" title="36.2 DESCRIBE 会建立 RTP 通道"></a>36.2 DESCRIBE 会建立 RTP 通道</h2><p>不成立。</p>
+<p>DESCRIBE 主要返回媒体描述。真正的传输参数协商由 SETUP 完成。</p>
+<h2 id="36-3-每个-Track-都具有独立-Session"><a href="#36-3-每个-Track-都具有独立-Session" class="headerlink" title="36.3 每个 Track 都具有独立 Session"></a>36.3 每个 Track 都具有独立 Session</h2><p>通常不成立。</p>
+<p>多个 Track 可以通过多个 SETUP 加入同一个 Session。</p>
+<h2 id="36-4-PAUSE-会销毁-Session"><a href="#36-4-PAUSE-会销毁-Session" class="headerlink" title="36.4 PAUSE 会销毁 Session"></a>36.4 PAUSE 会销毁 Session</h2><p>不成立。</p>
+<p>PAUSE 通常只改变播放状态，不释放 Session。</p>
+<h2 id="36-5-PLAY-请求负责传输所有视频数据"><a href="#36-5-PLAY-请求负责传输所有视频数据" class="headerlink" title="36.5 PLAY 请求负责传输所有视频数据"></a>36.5 PLAY 请求负责传输所有视频数据</h2><p>不成立。</p>
+<p>PLAY 只负责触发或恢复媒体发送。实际视频数据由 RTP 等媒体传输机制持续承载。</p>
+<h2 id="36-6-RTP-停止一定意味着-RTSP-TCP-连接已经断开"><a href="#36-6-RTP-停止一定意味着-RTSP-TCP-连接已经断开" class="headerlink" title="36.6 RTP 停止一定意味着 RTSP TCP 连接已经断开"></a>36.6 RTP 停止一定意味着 RTSP TCP 连接已经断开</h2><p>不成立。</p>
+<p>RTP 停止可能由多种原因导致，例如：</p>
+<ul>
+<li>PAUSE</li>
+<li>媒体源停止</li>
+<li>RTP 网络异常</li>
+<li>Session 超时</li>
+<li>Server 内部错误</li>
+</ul>
+<p>控制连接状态和媒体流状态需要分别判断。</p>
+<h1 id="37-本文知识结构总结"><a href="#37-本文知识结构总结" class="headerlink" title="37. 本文知识结构总结"></a>37. 本文知识结构总结</h1><p>RTSP 的核心方法可以归纳为：</p>
+<pre class="line-numbers language-c" data-language="c"><code class="language-c">OPTIONS → 查询能力
+DESCRIBE → 获取媒体描述
+SETUP → 建立媒体传输参数
+PLAY → 启动媒体发送
+PAUSE → 暂停媒体发送
+GET_PARAMETER → 参数查询 <span class="token operator">/</span> Session 保活
+SET_PARAMETER → 参数设置
+TEARDOWNb → 结束并释放 Session<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+
+<p>完整的典型调用关系为：</p>
+<img src="https://github.com/NTGarfield/MyPic/blob/img/RTSP/3/RTSP3_12.png?raw=true" style="zoom:40%;">
+
+<p>其中需要重点掌握三个关系：</p>
+<pre class="line-numbers language-c" data-language="c"><code class="language-c">DESCRIBE → 获取“有哪些媒体轨道”
+SETUP → 确定“媒体如何传输”
+PLAY → 控制“何时开始传输”<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre>
+
+<p>以及：</p>
+<pre class="line-numbers language-c" data-language="c"><code class="language-c">Method <span class="token operator">+</span> Session <span class="token operator">+</span> State<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+
+<p>共同决定一次 RTSP 请求是否能够被正确执行。</p>
+<h1 id="38-参考标准"><a href="#38-参考标准" class="headerlink" title="38. 参考标准"></a>38. 参考标准</h1><ul>
+<li>RFC 2326 — Real Time Streaming Protocol (RTSP 1.0)</li>
+<li>RFC 7826 — Real-Time Streaming Protocol Version 2.0</li>
+<li>RFC 3550 — RTP: A Transport Protocol for Real-Time Applications</li>
+<li>RFC 4566 — SDP: Session Description Protocol</li>
+<li>RFC 6184 — RTP Payload Format for H.264 Video</li>
+</ul>
+
+                
+            </div>
+            <hr/>
+
+            
+
+    <div class="reprint" id="reprint-statement">
+        
+            <div class="reprint__author">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-user">
+                        文章作者:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="/about" rel="external nofollow noreferrer">NTGarfield</a>
+                </span>
+            </div>
+            <div class="reprint__type">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-link">
+                        文章链接:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="https://NTGarfield.github.io/2026/12/01/rtsp-bi-ji-san-rtsp-fang-fa-yu-dian-xing-jiao-hu-liu-cheng/">https://NTGarfield.github.io/2026/12/01/rtsp-bi-ji-san-rtsp-fang-fa-yu-dian-xing-jiao-hu-liu-cheng/</a>
+                </span>
+            </div>
+            <div class="reprint__notice">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-copyright">
+                        版权声明:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    本博客所有文章除特別声明外，均采用
+                    <a href="https://creativecommons.org/licenses/by/4.0/deed.zh" rel="external nofollow noreferrer" target="_blank">CC BY 4.0</a>
+                    许可协议。转载请注明来源
+                    <a href="/about" target="_blank">NTGarfield</a>
+                    !
+                </span>
+            </div>
+        
+    </div>
+
+    <script async defer>
+      document.addEventListener("copy", function (e) {
+        let toastHTML = '<span>复制成功，请遵循本文的转载规则</span><button class="btn-flat toast-action" onclick="navToReprintStatement()" style="font-size: smaller">查看</a>';
+        M.toast({html: toastHTML})
+      });
+
+      function navToReprintStatement() {
+        $("html, body").animate({scrollTop: $("#reprint-statement").offset().top - 80}, 800);
+      }
+    </script>
+
+
+
+            <div class="tag_share" style="display: block;">
+                <div class="post-meta__tag-list" style="display: inline-block;">
+                    
+                        <div class="article-tag">
+                            
+                                <a href="/tags/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/">
+                                    <span class="chip bg-color">计算机网络</span>
+                                </a>
+                            
+                                <a href="/tags/RTSP/">
+                                    <span class="chip bg-color">RTSP</span>
+                                </a>
+                            
+                        </div>
+                    
+                </div>
+                <div class="post_share" style="zoom: 80%; width: fit-content; display: inline-block; float: right; margin: -0.15rem 0;">
+                    <link rel="stylesheet" type="text/css" href="/libs/share/css/share.min.css">
+<div id="article-share">
+
+    
+    <div class="social-share" data-sites="twitter,facebook,google,qq,qzone,wechat,weibo,douban,linkedin" data-wechat-qrcode-helper="<p>微信扫一扫即可分享！</p>"></div>
+    <script src="/libs/share/js/social-share.min.js"></script>
+    
+
+    
+
+</div>
+
+                </div>
+            </div>
+            
+                <div id="reward">
+    <a href="#rewardModal" class="reward-link modal-trigger btn-floating btn-medium waves-effect waves-light red">赏</a>
+
+    <!-- Modal Structure -->
+    <div id="rewardModal" class="modal">
+        <div class="modal-content">
+            <a class="close modal-close"><i class="fas fa-times"></i></a>
+            <h4 class="reward-title">你的赏识是我前进的动力</h4>
+            <div class="reward-content">
+                <div class="reward-tabs">
+                    <ul class="tabs row">
+                        <li class="tab col s6 alipay-tab waves-effect waves-light"><a href="#alipay">支付宝</a></li>
+                        <li class="tab col s6 wechat-tab waves-effect waves-light"><a href="#wechat">微 信</a></li>
+                    </ul>
+                    <div id="alipay">
+                        <img src="/medias/reward/alipay.jpg" class="reward-img" alt="支付宝打赏二维码">
+                    </div>
+                    <div id="wechat">
+                        <img src="/medias/reward/wechat.png" class="reward-img" alt="微信打赏二维码">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(function () {
+        $('.tabs').tabs();
+    });
+</script>
+
+            
+        </div>
+    </div>
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+<article id="prenext-posts" class="prev-next articles">
+    <div class="row article-row">
+        
+        <div class="article col s12 m6" data-aos="fade-up" data-aos="fade-up">
+            <div class="article-badge left-badge text-color">
+                <i class="far fa-dot-circle"></i>&nbsp;本篇
+            </div>
+            <div class="card">
+                <a href="/2026/12/01/rtsp-bi-ji-san-rtsp-fang-fa-yu-dian-xing-jiao-hu-liu-cheng/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/medias/featureimages/7.jpg" class="responsive-img" alt="RTSP 笔记（三）：RTSP 方法与典型交互流程">
+                        
+                        <span class="card-title">RTSP 笔记（三）：RTSP 方法与典型交互流程</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            RTSP 协议基础与会话机制
+                        
+                    </div>
+                    <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-12-01
+                            </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/" class="post-category">
+                                    计算机网络
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/">
+                        <span class="chip bg-color">计算机网络</span>
+                    </a>
+                    
+                    <a href="/tags/RTSP/">
+                        <span class="chip bg-color">RTSP</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge right-badge text-color">
+                下一篇&nbsp;<i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="card">
+                <a href="/2026/11/27/rtsp-bi-ji-er-rtsp-xie-yi-ji-chu-yu-hui-hua-ji-zhi/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/medias/featureimages/9.jpg" class="responsive-img" alt="RTSP 笔记（二）：RTSP 协议基础与会话机制">
+                        
+                        <span class="card-title">RTSP 笔记（二）：RTSP 协议基础与会话机制</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            RTSP 协议基础与会话机制
+                        
+                    </div>
+                    <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-11-27
+                            </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/" class="post-category">
+                                    计算机网络
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/">
+                        <span class="chip bg-color">计算机网络</span>
+                    </a>
+                    
+                    <a href="/tags/RTSP/">
+                        <span class="chip bg-color">RTSP</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+    </div>
+</article>
+
+</div>
+
+
+<script>
+    $('#articleContent').on('copy', function (e) {
+        // IE8 or earlier browser is 'undefined'
+        if (typeof window.getSelection === 'undefined') return;
+
+        var selection = window.getSelection();
+        // if the selection is short let's not annoy our users.
+        if (('' + selection).length < Number.parseInt('120')) {
+            return;
+        }
+
+        // create a div outside of the visible area and fill it with the selected text.
+        var bodyElement = document.getElementsByTagName('body')[0];
+        var newdiv = document.createElement('div');
+        newdiv.style.position = 'absolute';
+        newdiv.style.left = '-99999px';
+        bodyElement.appendChild(newdiv);
+        newdiv.appendChild(selection.getRangeAt(0).cloneContents());
+
+        // we need a <pre> tag workaround.
+        // otherwise the text inside "pre" loses all the line breaks!
+        if (selection.getRangeAt(0).commonAncestorContainer.nodeName === 'PRE' || selection.getRangeAt(0).commonAncestorContainer.nodeName === 'CODE') {
+            newdiv.innerHTML = "<pre>" + newdiv.innerHTML + "</pre>";
+        }
+
+        var url = document.location.href;
+        newdiv.innerHTML += '<br />'
+            + '来源: NTGafield<br />'
+            + '文章作者: NTGafield<br />'
+            + '文章链接: <a href="' + url + '">' + url + '</a><br />'
+            + '本文章著作权归作者所有，任何形式的转载都请注明出处。';
+
+        selection.selectAllChildren(newdiv);
+        window.setTimeout(function () {bodyElement.removeChild(newdiv);}, 200);
+    });
+</script>
+
+
+<!-- 代码块功能依赖 -->
+<script type="text/javascript" src="/libs/codeBlock/codeBlockFuction.js"></script>
+
+<!-- 代码语言 -->
+
+<script type="text/javascript" src="/libs/codeBlock/codeLang.js"></script>
+
+
+<!-- 代码块复制 -->
+
+<script type="text/javascript" src="/libs/codeBlock/codeCopy.js"></script>
+
+
+<!-- 代码块收缩 -->
+
+<script type="text/javascript" src="/libs/codeBlock/codeShrink.js"></script>
+
+
+    </div>
+    <div id="toc-aside" class="expanded col l3 hide-on-med-and-down">
+        <div class="toc-widget card" style="background-color: white;">
+            <div class="toc-title"><i class="far fa-list-alt"></i>&nbsp;&nbsp;目录</div>
+            <div id="toc-content"></div>
+        </div>
+    </div>
+</div>
+
+<!-- TOC 悬浮按钮. -->
+
+<div id="floating-toc-btn" class="hide-on-med-and-down">
+    <a class="btn-floating btn-large bg-color">
+        <i class="fas fa-list-ul"></i>
+    </a>
+</div>
+
+
+<script src="/libs/tocbot/tocbot.min.js"></script>
+<script>
+    $(function () {
+        tocbot.init({
+            tocSelector: '#toc-content',
+            contentSelector: '#articleContent',
+            headingsOffset: -($(window).height() * 0.4 - 45),
+            collapseDepth: Number('0'),
+            headingSelector: 'h1, h2, h3, h4, h5'
+        });
+
+        // Set scroll toc fixed.
+        let tocHeight = parseInt($(window).height() * 0.4 - 64);
+        let $tocWidget = $('.toc-widget');
+        $(window).scroll(function () {
+            let scroll = $(window).scrollTop();
+            /* add post toc fixed. */
+            if (scroll > tocHeight) {
+                $tocWidget.addClass('toc-fixed');
+            } else {
+                $tocWidget.removeClass('toc-fixed');
+            }
+        });
+
+        
+        /* 修复文章卡片 div 的宽度. */
+        let fixPostCardWidth = function (srcId, targetId) {
+            let srcDiv = $('#' + srcId);
+            if (srcDiv.length === 0) {
+                return;
+            }
+
+            let w = srcDiv.width();
+            if (w >= 450) {
+                w = w + 21;
+            } else if (w >= 350 && w < 450) {
+                w = w + 18;
+            } else if (w >= 300 && w < 350) {
+                w = w + 16;
+            } else {
+                w = w + 14;
+            }
+            $('#' + targetId).width(w);
+        };
+
+        // 切换TOC目录展开收缩的相关操作.
+        const expandedClass = 'expanded';
+        let $tocAside = $('#toc-aside');
+        let $mainContent = $('#main-content');
+        $('#floating-toc-btn .btn-floating').click(function () {
+            if ($tocAside.hasClass(expandedClass)) {
+                $tocAside.removeClass(expandedClass).hide();
+                $mainContent.removeClass('l9');
+            } else {
+                $tocAside.addClass(expandedClass).show();
+                $mainContent.addClass('l9');
+            }
+            fixPostCardWidth('artDetail', 'prenext-posts');
+        });
+        
+    });
+</script>
+
+    
+
+</main>
+
+
+
+
+    <footer class="page-footer bg-color">
+    
+        <link rel="stylesheet" href="/libs/aplayer/APlayer.min.css">
+<style>
+    .aplayer .aplayer-lrc p {
+        
+        display: none;
+        
+        font-size: 12px;
+        font-weight: 700;
+        line-height: 16px !important;
+    }
+
+    .aplayer .aplayer-lrc p.aplayer-lrc-current {
+        
+        display: none;
+        
+        font-size: 15px;
+        color: #42b983;
+    }
+
+    
+    .aplayer.aplayer-fixed.aplayer-narrow .aplayer-body {
+        left: -66px !important;
+    }
+
+    .aplayer.aplayer-fixed.aplayer-narrow .aplayer-body:hover {
+        left: 0px !important;
+    }
+
+    
+</style>
+<div class="">
+    
+    <div class="row">
+        <meting-js class="col l8 offset-l2 m10 offset-m1 s12"
+                   server="netease"
+                   type="playlist"
+                   id="402328846"
+                   fixed='true'
+                   autoplay='false'
+                   theme='#42b983'
+                   loop='all'
+                   order='random'
+                   preload='auto'
+                   volume='0.7'
+                   list-folded='true'
+        >
+        </meting-js>
+    </div>
+</div>
+
+<script src="/libs/aplayer/APlayer.min.js"></script>
+<script src="/libs/aplayer/Meting.min.js"></script>
+
+    
+
+    <div class="container row center-align"
+         style="margin-bottom: 0px !important;">
+        <div class="col s12 m8 l8 copy-right">
+            Copyright&nbsp;&copy;
+            
+                <span id="year">2025-2026</span>
+            
+            <a href="/about" target="_blank">NTGafield</a>
+            |&nbsp;Powered by&nbsp;<a href="https://hexo.io/" target="_blank">Hexo</a>
+            |&nbsp;Theme&nbsp;<a href="https://github.com/blinkfox/hexo-theme-matery" target="_blank">Matery</a>
+            
+            <br>
+            
+                &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
+                        class="white-color">30.3k</span>
+            
+            
+            
+                
+            
+            
+                <span id="busuanzi_container_site_pv">
+                &nbsp;|&nbsp;<i class="far fa-eye"></i>&nbsp;总访问量:&nbsp;
+                    <span id="busuanzi_value_site_pv" class="white-color"></span>
+            </span>
+            
+            
+                <span id="busuanzi_container_site_uv">
+                &nbsp;|&nbsp;<i class="fas fa-users"></i>&nbsp;总访问人数:&nbsp;
+                    <span id="busuanzi_value_site_uv" class="white-color"></span>
+            </span>
+            
+            <br>
+
+            <!-- 运行天数提醒. -->
+            
+            <br>
+            
+        </div>
+        <div class="col s12 m4 l4 social-link social-statis">
+    <a href="https://github.com/NTGarfield" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
+        <i class="fab fa-github"></i>
+    </a>
+
+
+
+    <a href="mailto:2965596765@qq.com" class="tooltipped" target="_blank" data-tooltip="邮件联系我" data-position="top" data-delay="50">
+        <i class="fas fa-envelope-open"></i>
+    </a>
+
+
+
+
+
+
+
+    <a href="tencent://AddContact/?fromId=50&fromSubId=1&subcmd=all&uin=296596765" class="tooltipped" target="_blank" data-tooltip="QQ联系我: 296596765" data-position="top" data-delay="50">
+        <i class="fab fa-qq"></i>
+    </a>
+
+
+
+
+
+
+
+</div>
+    </div>
+
+    <!-- Prism.js 脚本 -->
+<script src="/libs/prism/prism.js"></script>
+<script>Prism.highlightAll();</script>
+</footer>
+
+<div class="progress-bar"></div>
+
+
+    <!-- 搜索遮罩框 -->
+<div id="searchModal" class="modal">
+    <div class="modal-content">
+        <div class="search-header">
+            <span class="title"><i class="fas fa-search"></i>&nbsp;&nbsp;搜索</span>
+            <input type="search" id="searchInput" name="s" placeholder="请输入搜索的关键字"
+                   class="search-input">
+        </div>
+        <div id="searchResult"></div>
+    </div>
+</div>
+
+<script type="text/javascript">
+$(function () {
+    var searchFunc = function (path, search_id, content_id) {
+        'use strict';
+        $.ajax({
+            url: path,
+            dataType: "xml",
+            success: function (xmlResponse) {
+                // get the contents from search data
+                var datas = $("entry", xmlResponse).map(function () {
+                    return {
+                        title: $("title", this).text(),
+                        content: $("content", this).text(),
+                        url: $("url", this).text()
+                    };
+                }).get();
+                var $input = document.getElementById(search_id);
+                var $resultContent = document.getElementById(content_id);
+                $input.addEventListener('input', function () {
+                    var str = '<ul class=\"search-result-list\">';
+                    var keywords = this.value.trim().toLowerCase().split(/[\s\-]+/);
+                    $resultContent.innerHTML = "";
+                    if (this.value.trim().length <= 0) {
+                        return;
+                    }
+                    // perform local searching
+                    datas.forEach(function (data) {
+                        var isMatch = true;
+                        var data_title = data.title.trim().toLowerCase();
+                        var data_content = data.content.trim().replace(/<[^>]+>/g, "").toLowerCase();
+                        var data_url = data.url;
+                        data_url = data_url.indexOf('/') === 0 ? data.url : '/' + data_url;
+                        var index_title = -1;
+                        var index_content = -1;
+                        var first_occur = -1;
+                        // only match artiles with not empty titles and contents
+                        if (data_title !== '' && data_content !== '') {
+                            keywords.forEach(function (keyword, i) {
+                                index_title = data_title.indexOf(keyword);
+                                index_content = data_content.indexOf(keyword);
+                                if (index_title < 0 && index_content < 0) {
+                                    isMatch = false;
+                                } else {
+                                    if (index_content < 0) {
+                                        index_content = 0;
+                                    }
+                                    if (i === 0) {
+                                        first_occur = index_content;
+                                    }
+                                }
+                            });
+                        }
+                        // show search results
+                        if (isMatch) {
+                            str += "<li><a href='" + data_url + "' class='search-result-title'>" + data_title + "</a>";
+                            var content = data.content.trim().replace(/<[^>]+>/g, "");
+                            if (first_occur >= 0) {
+                                // cut out 100 characters
+                                var start = first_occur - 20;
+                                var end = first_occur + 80;
+                                if (start < 0) {
+                                    start = 0;
+                                }
+                                if (start === 0) {
+                                    end = 100;
+                                }
+                                if (end > content.length) {
+                                    end = content.length;
+                                }
+                                var match_content = content.substr(start, end);
+                                // highlight all keywords
+                                keywords.forEach(function (keyword) {
+                                    var regS = new RegExp(keyword, "gi");
+                                    match_content = match_content.replace(regS, "<em class=\"search-keyword\">" + keyword + "</em>");
+                                });
+
+                                str += "<p class=\"search-result\">" + match_content + "...</p>"
+                            }
+                            str += "</li>";
+                        }
+                    });
+                    str += "</ul>";
+                    $resultContent.innerHTML = str;
+                });
+            }
+        });
+    };
+
+    searchFunc('/search.xml', 'searchInput', 'searchResult');
+});
+</script>
+
+    <!-- 白天和黑夜主题 -->
+<div class="stars-con">
+    <div id="stars"></div>
+    <div id="stars2"></div>
+    <div id="stars3"></div>  
+</div>
+
+<script>
+    function switchNightMode() {
+        $('<div class="Cuteen_DarkSky"><div class="Cuteen_DarkPlanet"></div></div>').appendTo($('body')),
+        setTimeout(function () {
+            $('body').hasClass('DarkMode') 
+            ? ($('body').removeClass('DarkMode'), localStorage.setItem('isDark', '0'), $('#sum-moon-icon').removeClass("fa-sun").addClass('fa-moon')) 
+            : ($('body').addClass('DarkMode'), localStorage.setItem('isDark', '1'), $('#sum-moon-icon').addClass("fa-sun").removeClass('fa-moon')),
+            
+            setTimeout(function () {
+            $('.Cuteen_DarkSky').fadeOut(1e3, function () {
+                $(this).remove()
+            })
+            }, 2e3)
+        })
+    }
+</script>
+
+    <!-- 回到顶部按钮 -->
+<div id="backTop" class="top-scroll">
+    <a class="btn-floating btn-large waves-effect waves-light" href="#!">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+</div>
+
+
+    <script src="/libs/materialize/materialize.min.js"></script>
+    <script src="/libs/masonry/masonry.pkgd.min.js"></script>
+    <script src="/libs/aos/aos.js"></script>
+    <script src="/libs/scrollprogress/scrollProgress.min.js"></script>
+    <script src="/libs/lightGallery/js/lightgallery-all.min.js"></script>
+    <script src="/js/matery.js"></script>
+
+    
+
+    
+    
+    
+        
+        <script type="text/javascript">
+            // 只在桌面版网页启用特效
+            var windowWidth = $(window).width();
+            if (windowWidth > 768) {
+                document.write('<script type="text/javascript" src="/libs/others/sakura.js"><\/script>');
+            }
+        </script>
+    
+
+    <!-- 雪花特效 -->
+    
+
+    <!-- 鼠标星星特效 -->
+    
+
+     
+        <script src="https://ssl.captcha.qq.com/TCaptcha.js"></script>
+        <script src="/libs/others/TencentCaptcha.js"></script>
+        <button id="TencentCaptcha" data-appid="xxxxxxxxxx" data-cbfn="callback" type="button" hidden></button>
+    
+
+    <!-- Baidu Analytics -->
+
+    <!-- Baidu Push -->
+
+<script>
+    (function () {
+        var bp = document.createElement('script');
+        var curProtocol = window.location.protocol.split(':')[0];
+        if (curProtocol === 'https') {
+            bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+        } else {
+            bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+        }
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(bp, s);
+    })();
+</script>
+
+    
+    
+    <script async src="/libs/others/busuanzi.pure.mini.js"></script>
+    
+
+    
+
+    
+
+    <!--腾讯兔小巢-->
+    
+    
+    <script type="text/javascript" color="0,0,255"
+        pointColor="0,0,255" opacity='0.7'
+        zIndex="-1" count="99"
+        src="/libs/background/canvas-nest.js"></script>
+    
+
+    
+
+    
+
+    
+    <script src="/libs/instantpage/instantpage.js" type="module"></script>
+    
+
+</body>
+
+</html>
